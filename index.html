@@ -25,10 +25,46 @@
   header h1{font-size:22px;font-weight:700;margin-top:10px;letter-spacing:.3px}
   header p{font-size:13px;opacity:.85;margin-top:2px}
 
+  /* Promoção da semana */
+  header{padding-bottom:96px}
+  .promo-wrap{max-width:560px;margin:-84px auto 0;padding:0 16px;position:relative;z-index:6}
+  .promo{position:relative;width:100%;text-align:left;border-radius:24px;overflow:hidden;color:#fff;
+    background:radial-gradient(circle at 85% 15%,rgba(255,207,51,.28),transparent 45%),linear-gradient(150deg,#1d0b2e 0%,#2e1247 55%,#4a1d73 100%);
+    box-shadow:0 16px 40px rgba(29,11,46,.45);padding:18px 18px 18px}
+  .promo:active{transform:scale(.99)}
+  .promo .tag{display:inline-flex;align-items:center;gap:6px;background:#ffcf33;color:#2a1300;font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 11px;letter-spacing:.6px;text-transform:uppercase}
+  .promo .prazo{float:right;font-size:11.5px;opacity:.8;margin-top:4px}
+  .promo h2{font-size:25px;font-weight:700;line-height:1.1;margin-top:12px;max-width:60%}
+  .promo h2 em{font-style:normal;color:#ffcf33;white-space:nowrap}
+  .promo .itens{font-size:12.5px;opacity:.8;margin-top:6px;max-width:44%;line-height:1.45}
+  .promo .fotos{position:absolute;right:-6px;top:62px;width:46%;height:150px}
+  .promo .fotos img{position:absolute;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .promo .f1{width:118px;height:118px;right:26px;top:0;z-index:2}
+  .promo .f2{width:70px;height:70px;right:118px;top:74px;z-index:3}
+  .promo .f3{width:62px;height:62px;right:4px;top:92px;z-index:3}
+  .promo .off{position:absolute;right:12px;top:12px;z-index:4;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ff7a18,#ff2d55);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;line-height:1;box-shadow:0 6px 18px rgba(255,45,85,.55);transform:rotate(-10deg);animation:pulsa 1.8s ease-in-out infinite}
+  .promo .off b{font-size:21px}
+  .promo .off small{font-size:10px;letter-spacing:.5px}
+  @keyframes pulsa{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(-10deg) scale(1.08)}}
+  .promo .valores{display:flex;align-items:flex-end;gap:10px;margin-top:22px}
+  .promo .de{font-size:13px;opacity:.7}
+  .promo .de s{font-size:15px}
+  .promo .por{font-size:13px;opacity:.9}
+  .promo .por b{display:block;font-size:34px;line-height:1;color:#fff;letter-spacing:-.5px;opacity:1}
+  .promo .rodp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+  .promo .eco{background:rgba(31,157,85,.18);color:#5ee59a;border:1px solid rgba(94,229,154,.35);font-size:12.5px;font-weight:600;border-radius:10px;padding:7px 10px}
+  .promo .cta{background:#ffcf33;color:#2a1300;font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 16px;white-space:nowrap;box-shadow:0 6px 16px rgba(255,207,51,.35)}
+  .det .de-por{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .det .de-por s{color:var(--sub);font-size:15px}
+  .det .de-por .preco{margin-top:0}
+  .det .de-por span{background:#ffe9ec;color:#e0263f;font-size:12px;font-weight:700;border-radius:8px;padding:4px 8px}
+  .opcoes.grid{flex-wrap:wrap}
+  .opcoes.grid .opcao{flex:1 1 40%;display:flex;align-items:center;gap:8px;text-align:left;padding:8px}
+  .opcoes.grid .opcao img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+
   /* Mais pedidos */
-  header{padding-bottom:84px}
-  .destaques{margin-top:-70px;position:relative;z-index:5}
-  .destaques .titulo{display:flex;align-items:center;gap:8px;color:#fff;padding:0 18px 10px;max-width:560px;margin:0 auto}
+  .destaques{margin-top:22px;position:relative;z-index:5}
+  .destaques .titulo{display:flex;align-items:center;gap:8px;color:var(--txt);padding:0 18px 10px;max-width:560px;margin:0 auto}
   .destaques .titulo h2{font-size:19px;font-weight:700}
   .destaques .titulo span{background:#ffcf33;color:#4a2500;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;text-transform:uppercase;letter-spacing:.5px}
   .carrossel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 18px;scrollbar-width:none;max-width:560px;margin:0 auto}
@@ -172,6 +208,8 @@
   <p>Escolha seus itens e finalize o pedido</p>
 </header>
 
+<div class="promo-wrap" id="promo"></div>
+
 <div class="destaques">
   <div class="titulo"><h2>🔥 Mais pedidos</h2><span>Top 4</span></div>
   <div class="carrossel" id="carrossel"></div>
@@ -296,7 +334,40 @@ function controle(q, chamada, grande){
 }
 
 /* ===== Cardápio principal ===== */
-const MAIS_PEDIDOS = ['x-tudo', 'x-frango', 'x-bacon', 'pastel-moda-clouds'];
+/* ===== Promoção da semana =====
+   Para mudar o preço, altere  preco  (de = soma dos itens avulsos). */
+const LATAS = ['Coca-Cola 350ml','Guaraná 350ml','Fanta Laranja 350ml','Sprite 350ml','Pepsi 350ml'];
+const COMBO = {
+  id:'combo-da-semana', nome:'Combo X-Tudo', img:'xtudo', preco:34.90, de:43.00,
+  desc:'X-Tudo + Batata frita + Refrigerante lata 350ml à sua escolha.',
+  opcTitulo:'Escolha o refrigerante', opcSemPreco:true,
+  tam: Object.fromEntries(LATAS.map(l => [l, 34.90])),
+};
+itensPorId[COMBO.id] = COMBO;
+LATAS.forEach(l => produtos[COMBO.id+'-'+slug(l)] = {nome:`Combo X-Tudo + Batata + ${l}`, preco:COMBO.preco, img:'xtudo'});
+
+function renderPromo(){
+  const off = Math.round((1 - COMBO.preco/COMBO.de)*100);
+  $('promo').innerHTML = `
+    <button class="promo" onclick="abrirDetalhe('${COMBO.id}')">
+      <span class="tag">⚡ Promoção da semana</span>
+      <h2>Combo <em>X-Tudo</em> completo</h2>
+      <div class="itens">X-Tudo + Batata frita + Refri lata</div>
+      <div class="fotos">
+        <img class="f1" src="${foto('xtudo')}" alt="">
+        <img class="f2" src="${foto('batata')}" alt="">
+        <img class="f3" src="${foto('coca350')}" alt="">
+      </div>
+      <div class="off"><b>-${off}%</b><small>OFF</small></div>
+      <div class="valores">
+        <div class="de">De<br><s>${brl(COMBO.de)}</s></div>
+        <div class="por">por<b>${brl(COMBO.preco)}</b></div>
+      </div>
+      <div class="rodp"><span class="eco">Economize ${brl(COMBO.de - COMBO.preco)}</span><span class="cta">Quero o combo</span></div>
+    </button>`;
+}
+
+const MAIS_PEDIDOS =['x-tudo', 'x-frango', 'x-bacon', 'pastel-moda-clouds'];
 function renderDestaques(){
   $('carrossel').innerHTML = MAIS_PEDIDOS.map((id,i) => { const it = itensPorId[id]; return `
     <button class="dest" onclick="abrirDetalhe('${id}')">
@@ -361,9 +432,11 @@ function renderDetalhe(){
     <div class="det">
       <h1>${it.nome}</h1>
       ${it.desc ? `<p class="desc">${it.desc}</p>` : ''}
-      <div class="preco" id="detPreco">${brl(precoDet())}</div>
-      ${it.tam ? `<div class="bloco"><h3>Escolha o tamanho</h3><div class="opcoes">${Object.entries(it.tam).map(([t,p]) =>
-        `<button class="opcao${t===det.tam?' sel':''}" onclick="escolherTam('${t}')">${t}<b>${brl(p)}</b></button>`).join('')}</div></div>` : ''}
+      ${it.de ? `<div class="de-por"><s>${brl(it.de)}</s><div class="preco" id="detPreco">${brl(precoDet())}</div><span>-${Math.round((1-it.preco/it.de)*100)}% OFF</span></div>`
+              : `<div class="preco" id="detPreco">${brl(precoDet())}</div>`}
+      ${it.tam ? `<div class="bloco"><h3>${it.opcTitulo || 'Escolha o tamanho'}</h3><div class="opcoes${it.opcSemPreco?' grid':''}">${Object.entries(it.tam).map(([t,p]) => it.opcSemPreco
+        ? `<button class="opcao${t===det.tam?' sel':''}" onclick="escolherTam('${t}')"><img src="${foto(produtos[slug(t)].img)}" alt="">${t}</button>`
+        : `<button class="opcao${t===det.tam?' sel':''}" onclick="escolherTam('${t}')">${t}<b>${brl(p)}</b></button>`).join('')}</div></div>` : ''}
       <div class="bloco linha-qtd"><h3>Quantidade</h3><span id="detQtd">${controle(det.qtd, 'qtdDet', true)}</span></div>
       <div class="bloco"><h3>Adicione uma bebida<small>Opcional</small></h3>
         <div class="bebidas">${BEBIDAS.map(c => `<div class="subtit">${c.cat}</div>` + c.itens.map(b => `
@@ -505,6 +578,7 @@ function verCardapio(){
   setTimeout(() => $('boasVindas').remove(), 450);
 }
 
+renderPromo();
 renderDestaques();
 renderMenu();
 </script>
