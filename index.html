@@ -253,6 +253,8 @@
    WHATSAPP: número da lanchonete com DDI+DDD, só números (ex.: '5585999999999').
    Vazio = só mostra a confirmação na tela. */
 const WHATSAPP = '5583987519011';
+/* PLANILHA: link do App da Web do Google (termina em /exec). Vazio = não registra os pedidos. */
+const PLANILHA = 'https://script.google.com/macros/s/AKfycbxe4YFm7F63ScHqeTrEcc-AQNXPATWAL2IH_iwG25jMZkc0BXvRD-zHd49IwV_g7M_m/exec';
 
 const CARDAPIO = [
   { cat:'Sanduíches', itens:[
@@ -562,6 +564,13 @@ function abrirRevisao(){
     </div>`;
   abrirTela('revisao');
 }
+/* Guarda o pedido na planilha sem atrasar nem travar a ida para o WhatsApp */
+function registrarPedido(pedido){
+  if (!PLANILHA) return;
+  const itens = Object.values(carrinho).map(({nome, qtd, preco}) => ({nome, qtd, preco}));
+  fetch(PLANILHA, {method:'POST', mode:'no-cors', keepalive:true,
+    body: JSON.stringify({pedido, nome:dados.nome.trim(), telefone:dados.tel, obs:dados.obs.trim(), itens})}).catch(() => {});
+}
 function enviarPedido(){
   if (!$('revisao').classList.contains('on')) return; // evita envio duplo
   $('revisao').classList.remove('on');
@@ -569,6 +578,7 @@ function enviarPedido(){
   const linhas = Object.values(carrinho).map(i => `${i.qtd}x ${i.nome} — ${brl(i.preco*i.qtd)}`);
   const numPedido = String(Date.now()).slice(-6);
   const texto = `*Novo pedido — Cloud's Lanches*\n*Pedido nº ${numPedido}*\n\n*Cliente:* ${dados.nome.trim()}\n*Telefone:* ${dados.tel}\n\n${linhas.join('\n')}\n\n*Total: ${brl(v)}*` + (dados.obs.trim() ? `\n\n*Obs.:* ${dados.obs.trim()}` : '');
+  registrarPedido(numPedido);
   if (WHATSAPP) window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank');
 
   $('telaFinal').dataset.ok = '1';
