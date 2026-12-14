@@ -15,6 +15,8 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{overscroll-behavior-y:none}
   body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:110px}
+  /* Marca d'água de nuvens e motos */
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:url(img/fundo.svg) center top/240px;pointer-events:none}
   body.travado{overflow:hidden}
   button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
   .wrap{max-width:560px;margin:0 auto}
@@ -82,8 +84,8 @@
   .dest .rod i{font-style:normal;background:var(--roxo);color:#fff;font-size:13px;font-weight:600;border-radius:10px;padding:8px 14px}
 
   /* Abas */
-  .tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px}
-  .tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+  .tabs{position:sticky;top:0;z-index:20}
+  .tabs .wrap{background:rgba(247,245,250,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;gap:8px;overflow-x:auto;padding:10px 16px 8px;scrollbar-width:none}
   .tabs .wrap::-webkit-scrollbar{display:none}
   .tab{flex:none;padding:9px 16px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;color:var(--sub);box-shadow:0 1px 3px rgba(0,0,0,.08);transition:.2s}
   .tab.ativo{background:var(--roxo);color:#fff}
@@ -121,13 +123,13 @@
   .cont{background:rgba(255,255,255,.2);border-radius:8px;padding:2px 9px;font-size:13px}
 
   /* Telas (detalhe e finalização) */
-  .tela{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:110px}
+  .tela{position:fixed;inset:0;z-index:50;background:var(--bg) url(img/fundo.svg) center top/240px;overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:110px}
   .tela.on{transform:none}
   .tela .rodape{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
   .voltar{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:22px;line-height:42px;color:var(--txt);z-index:2}
   .hero{position:relative;max-width:560px;margin:0 auto}
   .hero img{width:100%;height:300px;object-fit:cover;display:block}
-  .det{max-width:560px;margin:-22px auto 0;position:relative;background:var(--bg);border-radius:22px 22px 0 0;padding:22px 18px 0}
+  .det{max-width:560px;margin:-22px auto 0;position:relative;background:linear-gradient(var(--bg) 85%,rgba(247,245,250,0)) top/100% 170px no-repeat;border-radius:22px 22px 0 0;padding:22px 18px 0}
   .det h1{font-size:23px;font-weight:700}
   .det .desc{color:var(--sub);font-size:14px;line-height:1.55;margin-top:6px}
   .det .preco{font-size:20px;margin-top:10px}
