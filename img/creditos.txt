@@ -1,8 +1,4 @@
 Fotos ilustrativas - Wikimedia Commons (ver licença em cada link)
-hamburguer.jpg  https://commons.wikimedia.org/wiki/File:Cheeseburger_with_Tomato_%26_Lettuce.JPG
-especial.jpg  https://commons.wikimedia.org/wiki/File:Slater%27s_50-50_products_-_4.jpg
-xbacon.jpg  https://commons.wikimedia.org/wiki/File:Burger_King_A1_Ultimate_Bacon_Cheeseburger_(19566324005).jpg
-xfrango.jpg  https://commons.wikimedia.org/wiki/File:BK_Original_Chicken_Sandwich.JPG
 hotdog-carne.jpg  https://commons.wikimedia.org/wiki/File:Hot_dog_gourmet.jpg
 hotdog-frango.jpg  https://commons.wikimedia.org/wiki/File:Hot_dog_XXL.jpg
 batata.jpg  https://commons.wikimedia.org/wiki/File:DoughnDolce_Beef_Sandwich.jpg
