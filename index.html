@@ -178,6 +178,22 @@
   .num-ped b{font-size:16px;letter-spacing:1px}
   .resumo{background:#fff;border-radius:14px;padding:14px;margin-top:18px;text-align:left;font-size:13.5px;line-height:1.75}
 
+  /* Janela de revisão do pedido */
+  .revisao{position:fixed;inset:0;z-index:80;background:rgba(29,11,46,.6);display:flex;align-items:center;justify-content:center;padding:20px 16px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .revisao.on{opacity:1;visibility:visible}
+  .revisao .janela{background:#fff;border-radius:22px;width:100%;max-width:420px;max-height:88vh;display:flex;flex-direction:column;padding:20px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);transform:scale(.95);transition:transform .2s}
+  .revisao.on .janela{transform:none}
+  .revisao h2{font-size:19px;font-weight:700;color:var(--roxo);text-align:center}
+  .revisao .sub{font-size:13px;color:var(--sub);text-align:center;margin-top:2px}
+  .revisao .miolo{overflow-y:auto;margin-top:12px;overflow-wrap:anywhere}
+  .revisao .lin{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:9px 0;border-bottom:1px solid var(--linha)}
+  .revisao .lin b{white-space:nowrap;font-weight:600}
+  .revisao .cli{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13.5px;line-height:1.7}
+  .revisao .total{padding:12px 0 0}
+  .revisao .acoes{display:flex;gap:10px;margin-top:16px}
+  .revisao .acoes button{flex:1;border-radius:14px;padding:14px 8px;font-size:15px;font-weight:600;background:var(--roxo-claro);color:var(--roxo)}
+  .revisao .acoes button:last-child{flex:1.6;background:var(--roxo);color:#fff}
+
   /* Boas-vindas */
   .boas{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 30%,#6f3aa0,var(--roxo) 45%,var(--roxo-esc));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px calc(32px + env(safe-area-inset-bottom));transition:opacity .4s,transform .4s}
   .boas.sair{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -229,6 +245,7 @@
 
 <div class="tela" id="telaDetalhe"></div>
 <div class="tela" id="telaFinal"></div>
+<div class="revisao" id="revisao" role="dialog" aria-modal="true" aria-labelledby="revTitulo"></div>
 
 <script>
 /* ===== CONFIGURAÇÃO =====
@@ -523,7 +540,29 @@ function finalizar(){
   $('fTel').classList.toggle('invalido', !telOk);   $('eTel').style.display = telOk ? 'none' : 'block';
   if (!nomeOk) return $('fNome').focus();
   if (!telOk) return $('fTel').focus();
+  abrirRevisao();
+}
 
+/* Janela para o cliente conferir o pedido antes de enviar */
+const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+function abrirRevisao(){
+  document.activeElement?.blur();
+  $('revisao').innerHTML = `
+    <div class="janela">
+      <h2 id="revTitulo">Revise seu pedido</h2>
+      <p class="sub">Confira se está tudo certo antes de enviar</p>
+      <div class="miolo">
+        ${Object.values(carrinho).map(i => `<div class="lin"><span>${i.qtd}x ${i.nome}</span><b>${brl(i.preco*i.qtd)}</b></div>`).join('')}
+        <div class="cli"><b>Nome:</b> ${esc(dados.nome.trim())}<br><b>Telefone:</b> ${esc(dados.tel)}${dados.obs.trim() ? `<br><b>Obs.:</b> ${esc(dados.obs.trim())}` : ''}</div>
+      </div>
+      <div class="total"><span>Total</span><span>${brl(totais().v)}</span></div>
+      <div class="acoes"><button onclick="history.back()">Editar</button><button onclick="enviarPedido()">OK, enviar</button></div>
+    </div>`;
+  abrirTela('revisao');
+}
+function enviarPedido(){
+  if (!$('revisao').classList.contains('on')) return; // evita envio duplo
+  $('revisao').classList.remove('on');
   const {v} = totais();
   const linhas = Object.values(carrinho).map(i => `${i.qtd}x ${i.nome} — ${brl(i.preco*i.qtd)}`);
   const numPedido = String(Date.now()).slice(-6);
@@ -540,6 +579,7 @@ function finalizar(){
       <div class="resumo">${linhas.join('<br>')}<br><b>Total: ${brl(v)}</b></div>
     </div>
     <div class="rodape"><button class="btn centro" onclick="novoPedido()">Fazer novo pedido</button></div>`;
+  history.back(); // tira a janela de revisão do histórico
 }
 function novoPedido(){
   Object.keys(carrinho).forEach(k => delete carrinho[k]);
