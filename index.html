@@ -146,6 +146,8 @@
   .bebida:last-child{border-bottom:0}
   .bebida h4{font-size:14px;font-weight:500}
   .bebida .preco{font-size:13.5px;margin-top:1px}
+  .bebida .preco s{color:var(--sub);font-weight:400;font-size:12px;margin-left:4px}
+  .bloco > .bebida{padding-bottom:0}
   .bebida .add{width:32px;height:32px;line-height:32px;font-size:20px}
   .bebida .qtd button{width:28px;height:28px;font-size:16px}
   .subtit{font-size:12px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 2px}
@@ -260,7 +262,7 @@ const WHATSAPP = '5583987519011';
 const PLANILHA = 'https://script.google.com/macros/s/AKfycbxe4YFm7F63ScHqeTrEcc-AQNXPATWAL2IH_iwG25jMZkc0BXvRD-zHd49IwV_g7M_m/exec';
 
 const CARDAPIO = [
-  { cat:'Sanduíches', itens:[
+  { cat:'Sanduíches', batata:true, itens:[
     { nome:'Hambúrguer', img:'hamburguer', desc:'Pão artesanal, hambúrguer, queijo e salada.', preco:15 },
     { nome:'Especial', img:'especial', desc:'Pão artesanal, hambúrguer, bacon, presunto, queijo, salsicha, milho, ovo e salada.', preco:20 },
     { nome:'X-Bacon', img:'xbacon', desc:'Pão artesanal, hambúrguer, queijo, bacon e salada.', preco:19 },
@@ -347,10 +349,14 @@ const itensPorId = {}; // id do lanche -> objeto do cardápio
 const BEBIDAS = CARDAPIO.filter(c => c.bebida);
 
 CARDAPIO.forEach(c => c.itens.forEach(it => {
-  const id = slug(it.nome); it.id = id; itensPorId[id] = it;
+  const id = slug(it.nome); it.id = id; it.batata = c.batata; itensPorId[id] = it;
   if (it.tam) Object.entries(it.tam).forEach(([t,p]) => produtos[id+'-'+slug(t)] = {nome:`${it.nome} (${t})`, preco:p, img:it.img});
   else produtos[id] = {nome:it.nome, preco:it.preco, img:it.img};
 }));
+
+/* Batata frita com desconto, oferecida como adicional nos sanduíches (categoria com batata:true) */
+const BATATA = 'batata-adicional';
+produtos[BATATA] = {nome:'Batata frita (adicional)', preco:8, de:15, img:'batata'};
 
 /* Controle +/− genérico. alvo = objeto de quantidades; fn = função chamada ao mudar */
 function controle(q, chamada, grande){
@@ -424,6 +430,11 @@ function renderMenu(){
 function cart(id, d){
   const q = (carrinho[id]?.qtd || 0) + d;
   if (q <= 0) delete carrinho[id]; else carrinho[id] = {...produtos[id], qtd:q};
+  // Sem sanduíche no pedido, a batata volta ao preço normal
+  if (carrinho[BATATA] && !Object.keys(carrinho).some(k => itensPorId[k]?.batata)) {
+    const n = carrinho[BATATA].qtd + (carrinho['batata-frita']?.qtd || 0);
+    delete carrinho[BATATA]; carrinho['batata-frita'] = {...produtos['batata-frita'], qtd:n};
+  }
   document.querySelectorAll(`[data-ctl="${id}"]`).forEach(el => el.innerHTML = controle(carrinho[id]?.qtd, `cart.bind(null,'${id}')`));
   atualizarBarra();
   if ($('telaFinal').classList.contains('on') && !$('telaFinal').dataset.ok) renderFinal();
@@ -463,6 +474,10 @@ function renderDetalhe(){
         ? `<button class="opcao${t===det.tam?' sel':''}" onclick="escolherTam('${t}')"><img src="${foto(produtos[slug(t)].img)}" alt="">${t}</button>`
         : `<button class="opcao${t===det.tam?' sel':''}" onclick="escolherTam('${t}')">${t}<b>${brl(p)}</b></button>`).join('')}</div></div>` : ''}
       <div class="bloco linha-qtd"><h3>Quantidade</h3><span id="detQtd">${controle(det.qtd, 'qtdDet', true)}</span></div>
+      ${it.batata ? `<div class="bloco"><h3>Adicione uma batata<small>Opcional</small></h3>
+        <div class="bebida"><img class="foto p" src="${foto(produtos[BATATA].img)}" alt="">
+          <div class="info"><h4>Batata frita</h4><div class="preco">+ ${brl(produtos[BATATA].preco)} <s>${brl(produtos[BATATA].de)}</s></div></div>
+          <span id="db-${BATATA}">${controle(det.bebidas[BATATA], `bebDet.bind(null,'${BATATA}')`)}</span></div></div>` : ''}
       <div class="bloco"><h3>Adicione uma bebida<small>Opcional</small></h3>
         <div class="bebidas">${BEBIDAS.map(c => `<div class="subtit">${c.cat}</div>` + c.itens.map(b => `
           <div class="bebida"><img class="foto p" src="${foto(b.img)}" alt="" loading="lazy">
