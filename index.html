@@ -204,11 +204,15 @@
   .boas small{font-size:14px;opacity:.85;margin-top:26px;letter-spacing:.5px}
   .boas h1{font-size:30px;font-weight:700;line-height:1.15;margin-top:2px}
   .boas p{font-size:15px;opacity:.85;margin-top:10px;max-width:300px;line-height:1.5}
-  .boas button{margin-top:34px;background:#fff;color:var(--roxo);font-size:17px;font-weight:700;border-radius:16px;padding:17px 0;width:100%;max-width:320px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+  .boas .horario{margin-top:20px;width:100%;max-width:320px;background:rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.6}
+  .boas .horario b{font-weight:600}
+  .boas .horario span{display:block;font-size:12.5px;opacity:.85;margin-top:2px;text-wrap:balance}
+  .boas button{margin-top:24px;background:#fff;color:var(--roxo);font-size:17px;font-weight:700;border-radius:16px;padding:17px 0;width:100%;max-width:320px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
   .boas button:active{transform:scale(.98)}
   .boas .local{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;width:100%;max-width:320px;border:2px solid rgba(255,255,255,.75);border-radius:16px;padding:14px 0;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
   .boas .local:active{transform:scale(.98)}
   .boas .insta{margin-top:18px;font-size:13px;opacity:.7}
+  @media (max-height:680px){.boas{padding-top:16px;padding-bottom:16px}.boas img{width:96px;height:96px}.boas small{margin-top:12px}.boas h1{font-size:26px}.boas .horario{margin-top:12px}.boas button{margin-top:14px;padding:14px 0}.boas .local{padding:11px 0}.boas .insta{margin-top:12px}}
 
   footer{text-align:center;color:var(--sub);font-size:12px;margin:28px 0 10px}
   footer small{display:block;font-size:11px;opacity:.75;margin-top:2px}
@@ -221,6 +225,7 @@
   <small>Bem-vindo(a) à</small>
   <h1>Cloud's Lanches</h1>
   <p>Sanduíches, pastéis, tapiocas, cuscuz e muito mais. Faça seu pedido em poucos toques.</p>
+  <div class="horario">🕒 <b>Terça a domingo, das 15h às 22h</b><span>📢 Em feriados, informaremos no nosso Instagram</span></div>
   <button onclick="verCardapio()">Ver cardápio</button>
   <a class="local" href="https://www.google.com/maps/search/?api=1&amp;query=Clouds%20A%C3%A7a%C3%AD%2C%20Av.%20Plinio%20Lemos%2C%201700%20-%20Malvinas%2C%20Campina%20Grande%20-%20PB%2C%2058433-195" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.2 7-12.500a7 7 0 0 0-14 0C5 14.800 12 22 12 22z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Localização</a>
   <div class="insta">@clouds_acai</div>
